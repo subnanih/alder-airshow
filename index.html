@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#202a2a">
+<title>Short Final · Alder Pass</title><link rel="stylesheet" href="landing/panel.css"></head>
+<body>
+<main id="sim" data-mode="brief" data-view="chase">
+<header class="topbar"><div class="brand"><i aria-hidden="true"></i>Short Final</div><div class="flight-id"><span id="fieldName">Alder Pass</span> <b id="fieldUse">AIRSHOW</b></div>
+<div class="top-actions"><select id="camera" aria-label="Camera view" title="Camera view (V)" hidden><option id="airshowCamera" value="airshow">Airshow</option><option value="chase">Chase</option><option value="orbit">Orbit</option><option value="wing">Wingtip</option><option value="runway">Runway</option><option value="cockpit">Cockpit</option></select><button id="sound" aria-pressed="false">Sound off</button><button id="help">Controls</button><button id="pause" hidden>Pause</button></div></header>
+<section id="windshield" aria-label="Flight view">
+<canvas id="landscape" aria-hidden="true"></canvas><canvas id="scenery" aria-label="Flight view and aircraft controls"></canvas>
+<div id="flightHud" hidden><div class="readout"><b id="flightPhase">FINAL</b><span id="range">1.27 NM</span></div><div class="wind"><span id="windText"></span><b id="headingText"></b></div>
+<div id="figureCard" aria-label="Airshow figures" hidden><span data-figure="roll">Roll</span><span data-figure="loop">Loop</span><span data-figure="inverted">Inverted</span></div>
+<canvas id="routeMap" width="340" height="230" hidden role="img" aria-label="Alder Pass approach chart"></canvas>
+<div id="papi" role="img" hidden><span class="papi-lamps" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="papiText"></span></div>
+<div id="callout" role="status"></div><div id="dragStick" hidden><i></i></div></div>
+<button id="orbitPad" title="Drag to orbit, scroll to zoom, double-click to reset. Use arrow keys when focused." aria-label="Orbit camera. Drag or use arrow keys to rotate. Plus and minus zoom. Home resets." hidden>↔ Orbit</button>
+<div id="brief" class="card brief" aria-labelledby="briefTitle"><span class="supertitle"><i></i> <span id="briefField">Alder Pass Airfield</span></span>
+<h1 id="briefTitle">Short Final</h1><p class="lead" id="briefLead">Fly a roll, a loop, and a two-second inverted hold above Alder Pass.</p>
+<label class="field-label" for="conditions">FLIGHT</label><select id="conditions"><option value="5" selected>Alder Airshow · freestyle</option><option value="4">Alder Pass · mountain approach</option><option value="0">Clear coast</option><option value="1">Gusting crosswind</option><option value="2">Rain shower</option><option value="3">Moonlit approach</option></select>
+<div id="weatherBrief">Light headwind · dry runway</div><p id="bestBrief" class="best-note" hidden></p><div class="brief-actions"><button id="start" class="primary" disabled><span id="startText">Fly stunts</span> <span aria-hidden="true">↗</span></button><button id="demo" class="secondary" disabled>Watch landing</button></div>
+<p class="load-note" id="loadNote" role="status">Loading the airfield…</p></div>
+<div id="modal" class="shade" hidden><section class="card dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><h2 id="modalTitle">Flight paused</h2>
+<div id="controlList"><p id="aeroHelp" hidden>Hold <b>← or →</b> for a roll. Hold <b>↓</b> from level flight for a loop. Release roll upside down and hold steady for <b>2 seconds</b>. On touch, use the Roll and Pull buttons. <b>C</b> toggles smoke.</p><p class="landingHelp">Approach at <b>65 kt</b> with <b>20° flaps</b>. Two white and two red lights to the left of the runway mean you’re on the glidepath.</p>
+<dl><div><dt>Nose up / down</dt><dd>↓ / ↑</dd></div><div><dt>Bank left / right</dt><dd>← / →</dd></div><div><dt>Rudder / steering</dt><dd>A / D</dd></div>
+<div><dt>Increase / reduce power</dt><dd>W / S</dd></div><div class="landingHelp"><dt>Extend / retract flaps</dt><dd>F / R</dd></div><div class="landingHelp"><dt>Pitch trim up / down</dt><dd>X / Z</dd></div><div><dt>Cycle cameras</dt><dd>V</dd></div><div class="landingHelp"><dt>Hold wheel brakes</dt><dd>Space</dd></div><div><dt>Pause / resume</dt><dd>P or Esc</dd></div></dl>
+<p>Drag the windshield like a yoke. Pull down to raise the nose. The throttle sets power. In Orbit view, drag the Orbit pad to look around the aircraft.</p>
+<p id="nightHelp" hidden>At night, follow the white approach lights to the green threshold. Press <b>L</b> or tap <b>Landing light</b> to illuminate the pavement close to the plane.</p></div>
+<div class="brief-actions"><button class="primary" id="resume">Resume flight</button><button class="secondary" id="restart">New approach</button></div></section></div>
+<div id="result" class="card result" role="status" hidden><span class="supertitle" id="resultLabel">LANDING REPORT</span><h2 id="resultTitle"></h2><p id="resultDetail"></p><dl id="scores"></dl><p id="bestResult" class="best-note" hidden></p><div class="brief-actions"><button id="again" class="primary">Fly again</button><button id="change" class="secondary">Choose flight</button></div></div>
+</section>
+<section class="panel" aria-label="Flight instruments and controls">
+<div id="outsideReadout" hidden><div><small>AIRSPEED</small><strong id="extSpeed"></strong><span>kt</span></div><div><small>HEIGHT</small><strong id="extHeight"></strong><span>ft AGL</span></div><div><small>VERTICAL SPEED</small><strong id="extSink"></strong><span>ft/min</span></div></div>
+<div class="dials" id="dials" role="img" aria-label="Airspeed, attitude, altitude and vertical speed instruments"><canvas id="instruments"></canvas></div>
+<div class="quadrant"><div class="lever-row"><label for="throttle">THROTTLE</label><output id="powerValue" for="throttle">25%</output></div><input id="throttle" type="range" min="0" max="100" step="1" value="25" aria-label="Engine throttle">
+<div id="stuntYoke" hidden><button class="pedal" id="rollLeft" aria-label="Hold to roll left">↶ Roll</button><button class="pedal" id="pull" aria-label="Hold to pitch up">Pull ↓</button><button class="pedal" id="rollRight" aria-label="Hold to roll right">Roll ↷</button></div>
+<div class="flap-row"><span>FLAPS</span><div id="flapButtons" role="group" aria-label="Flap position"><button data-flap="0">0°</button><button data-flap="10">10°</button><button data-flap="20">20°</button><button data-flap="30">30°</button></div></div>
+<div class="hardware"><button class="pedal" id="rudderLeft" aria-label="Hold left rudder">◂ Rud</button><button class="pedal" id="brake">Brake</button><button class="pedal" id="rudderRight" aria-label="Hold right rudder">Rud ▸</button></div></div>
+</section>
+<footer><span id="statusline">65 kt final · Fixed gear · Piston single</span><div class="footer-actions"><button id="smoke" aria-pressed="true" aria-keyshortcuts="C" hidden>Smoke on</button><button id="finish" hidden>Finish flight</button><button id="landingLight" aria-label="Landing light" aria-keyshortcuts="L" aria-pressed="true" hidden>Landing light</button><button id="assist" aria-pressed="false" disabled>Copilot off</button></div></footer>
+</main>
+<script src="landing/valley-data.js"></script><script src="landing/valley.js"></script><script src="landing/valley-render.js"></script><script src="landing/valley-chart.js"></script><script src="landing/aerobatics.js"></script><script src="landing/physics.js"></script><script src="landing/scenery-data.js"></script><script src="landing/night-sky.js"></script><script src="landing/camera.js"></script><script src="landing/aircraft-mesh.js"></script><script src="landing/aircraft.js"></script><script src="landing/view.js"></script><script src="landing/instruments.js"></script><script src="landing/app.js"></script>
+</body></html>
